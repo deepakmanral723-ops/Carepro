@@ -1,0 +1,113 @@
+import { useContext } from "react"
+import { useEffect } from "react"
+import { useState } from "react"
+import { Context } from "./context"
+
+export const Dashboard = () => {
+    const [book, setbook] = useState([])
+    const { userid } = useContext(Context)
+
+
+    const show = async () => {
+        const result = await fetch("http://localhost:9000/api/getbooking", {
+            method: "get"
+        })
+        if (result) {
+            const res = await result.json()
+            if (res.statuscode === 1) {
+                setbook(res.data)
+                // alert(res.msg)
+            }
+            else {
+                alert(res.msg)
+            }
+        }
+
+    }
+    useEffect(() => {
+        show()
+    }, [])
+
+    const update = async (id) => {
+        const result = await fetch(`http://localhost:9000/api/bookingupdate/${id}`, {
+            method: "put",
+            body: JSON.stringify({ status: "Approve" }),
+            headers: { "Content-type": "application/json" }
+        })
+        if (result) {
+            const res = await result.json()
+            if (res.statuscode === 1) {
+                alert(res.msg)
+
+
+            }
+            else {
+                alert("update error")
+            }
+        }
+
+    }
+
+    return (
+        <div className="admin-dashboard">
+            <link rel="stylesheet" href="/assets/css/style.css" />
+
+            <main className="admin-main" id="overview">
+                
+
+                <div className="admin-content">
+                    <section className="admin-welcome">
+                        <div>
+                            <div className="admin-date-label"><span></span> {new Date().toLocaleString("en-IN")}
+</div>
+                            <h1>Good morning, Jordan <span aria-hidden="true">✦</span></h1>
+                            <p>Here’s what’s happening with your service business today.</p>
+                        </div>
+                        <button className="admin-primary-button" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+                            Create work order
+                        </button>
+                    </section>
+
+
+
+                    <section className="admin-order-panel" id="work-orders">
+                        <div className="admin-order-heading">
+                            <div>
+                                <span className="admin-section-kicker">REQUEST QUEUE</span>
+                                <h2>New service orders</h2>
+                                <p>Review incoming requests and choose which jobs to take.</p>
+                            </div>
+                            <span className="admin-pending-count"><i></i> {book.length} awaiting review</span>
+                        </div>
+
+                        <div className="admin-order-list">
+
+
+                            {
+                                book.map((a, index) =>
+                                    <article className="admin-order-card">
+                                        <div className="admin-order-icon admin-order-icon-cooling" aria-hidden="true">{index + 1}</div>
+                                        <div className="admin-order-details">
+                                            <div className="admin-order-title-row"><h3> {a.Description} </h3><span className="admin-priority-tag">High priority</span></div>
+                                            <p className="admin-order-customer"> {a.Name} <span>·</span> {a.Address}</p>
+                                            <div className="admin-order-meta"><span>Request #FP-2048</span><span>{a.Date} – {a.Time}</span><span>Submitted 12 min ago</span></div>
+                                        </div>
+                                        <div className="admin-order-actions">
+                                            <button className="admin-reject-button" type="button">Reject</button>
+                                            <button className="admin-accept-button" type="button" onClick={() => update(a._id)}>Accept order</button>
+                                        </div>
+                                    </article>
+                                )
+                            }
+
+
+                        </div>
+                    </section>
+
+                    <footer className="admin-footer"><span>© 2026 FixPro Home Services. All rights reserved.</span><span><a href="#help">Privacy</a><a href="#help">Terms</a><a href="#help">Help</a></span></footer>
+                </div>
+            </main>
+        </div>
+    )
+}
