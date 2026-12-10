@@ -10,6 +10,7 @@ export const Servics = () => {
     const [simg, setsimg] = useState("")
     const { userid } = useContext(Context)
     const navigate = useNavigate()
+    const { utype } = useContext(Context)
 
     const Store = async () => {
         const data = new FormData()
