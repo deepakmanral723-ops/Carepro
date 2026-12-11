@@ -4,20 +4,23 @@ const express = require("express")
 const multer = require("multer")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
+const fs = require("node:fs")
+const dns = require("node:dns")
+const path = require("node:path")
 const key = "HfbGgG"
 
+const envPath = path.join(__dirname, ".env")
+if (fs.existsSync(envPath)) {
+    process.loadEnvFile(envPath)
+}
+
+if (process.env.DNS_SERVERS) {
+    dns.setServers(process.env.DNS_SERVERS.split(",").map(server => server.trim()))
+}
 
 const app = express()
 app.use(cors())
 app.use(express.json())
-
-app.listen(9000, () => {
-    console.log("server running")
-})
-mongoose.connect("mongodb://localhost:27017/Careplus")
-    .then(() => console.log("database connect"))
-    .catch((err) => console.log(err))
-
 
 var pic;
 const picture = multer.diskStorage({
@@ -223,4 +226,24 @@ app.get("/api/mybooking/:id", upload.none(), async (req, res) => {
     }
 })
 
+const startServer = async () => {
+    if (!process.env.MONGODB_URI) {
+        console.error("MONGODB_URI is not set. Configure it before starting the backend.")
+        process.exitCode = 1
+        return
+    }
+
+    try {
+        await mongoose.connect(process.env.MONGODB_URI)
+        console.log("database connect")
+        app.listen(9000, () => {
+            console.log("server running")
+        })
+    } catch (error) {
+        console.error("MongoDB connection failed:", error.message)
+        process.exitCode = 1
+    }
+}
+
+startServer()
 
