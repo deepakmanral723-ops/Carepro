@@ -36,10 +36,13 @@ app.use(cors({
 }))
 app.use(express.json())
 
-var pic;
+const uploadDirectory = path.join(__dirname, "..", "fronend", "public", "uploads")
+fs.mkdirSync(uploadDirectory, { recursive: true })
+app.use("/uploads", express.static(uploadDirectory))
+
 const picture = multer.diskStorage({
-    destination: (req, file, cb) => { cb(null, "../fronend/public/uploads") },
-    filename: (req, file, cb) => { pic = Date.now() + "-" + file.originalname, cb(null, pic) }
+    destination: (req, file, cb) => { cb(null, uploadDirectory) },
+    filename: (req, file, cb) => { cb(null, Date.now() + "-" + file.originalname) }
 })
 const upload = multer({ storage: picture })
 
@@ -127,7 +130,7 @@ app.post("/api/addservice", upload.single("pic"), async (req, res) => {
         Name: req.body.name,
         Detail: req.body.detail,
         Price: req.body.price,
-        Simg: pic,
+        Simg: req.file.filename,
         Userid: req.body.userid
     })
     if (result) {

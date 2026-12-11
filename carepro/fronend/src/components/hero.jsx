@@ -110,7 +110,11 @@ export const Hero = () => {
                         {
                             data.map((a) =>
                                 <article className="landing-service-card" key={a._id}>
-                                    <img className="landing-service-image" src={`/uploads/${a.Simg}`} />
+                                    <img
+                                        className="landing-service-image"
+                                        src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Simg)}`}
+                                        alt={`${a.Name} service`}
+                                    />
                                     <div className="landing-service-top">
                                         <span className="landing-service-icon" aria-hidden="true">
                                             <svg viewBox="0 0 32 32" fill="none">
