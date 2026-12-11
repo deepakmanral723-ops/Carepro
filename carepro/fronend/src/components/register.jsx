@@ -10,7 +10,7 @@ export const Register = () => {
     const [email, setemail] = useState("")
     const [phone, setphone] = useState(0)
     const [password, setpassword] = useState("")
-   
+
     const navigate = useNavigate()
 
 
@@ -22,7 +22,7 @@ export const Register = () => {
         data.append("email", email)
         data.append("phone", phone)
         data.append("password", password)
-       
+
 
         const result = await fetch(`${API_BASE_URL}/api/register`, {
             method: "post",
@@ -100,7 +100,13 @@ export const Register = () => {
                             <p>Already have an account? <Link to="/login">Log in</Link></p>
                         </div>
 
-                        <form className="register-form" onSubmit={(event) => event.preventDefault()}>
+                        <form
+                            className="register-form"
+                            onSubmit={(event) => {
+                                event.preventDefault()
+                                Submitdata()
+                            }}
+                        >
                             <div className="register-field-row">
                                 <label className="register-field">
                                     <span>First name</span>
@@ -127,7 +133,7 @@ export const Register = () => {
                                     <span>Password</span>
                                     <input onChange={(a) => setpassword(a.target.value)} type="password" name="password" placeholder="At least 8 characters" autoComplete="new-password" minLength="8" required />
                                 </label>
-                               
+
                             </div>
 
                             <label className="register-terms">
@@ -135,7 +141,7 @@ export const Register = () => {
                                 <span>I agree to the <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.</span>
                             </label>
 
-                            <button onClick={Submitdata} className="register-submit" type="submit">
+                            <button className="register-submit" type="submit">
                                 Create account
                                 <span aria-hidden="true">→</span>
                             </button>
