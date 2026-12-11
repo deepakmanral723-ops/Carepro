@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
+import { API_BASE_URL } from "../config"
 
 export const Hero = () => {
     const navigate = useNavigate()
@@ -10,7 +11,7 @@ export const Hero = () => {
 
     const detail = async () => {
 
-        const result = await fetch(`http://localhost:9000/api/getservices`, {
+        const result = await fetch(`${API_BASE_URL}/api/getservices`, {
             method: "get"
         })
         if (result) {

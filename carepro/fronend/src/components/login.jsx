@@ -3,6 +3,7 @@ import { useContext, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { Context } from "./context"
 import Swal from "sweetalert2"
+import { API_BASE_URL } from "../config"
 
 export const Login = () => {
     const [email, setemails] = useState("")
@@ -33,7 +34,7 @@ export const Login = () => {
         data.append("email", email)
         data.append("password", password)
 
-        const result = await fetch(`http://localhost:9000/api/login`, {
+        const result = await fetch(`${API_BASE_URL}/api/login`, {
             method: "post",
             body: data
         })

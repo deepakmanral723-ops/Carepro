@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react"
 import { Context } from "./context"
+import { API_BASE_URL } from "../config"
 
 export const Mybooking = () => {
 
@@ -7,7 +8,7 @@ export const Mybooking = () => {
     const { userid } = useContext(Context)
 
     const bookingdetails = async () => {
-        const result = await fetch(`http://localhost:9000/api/mybooking/${userid}`, {
+        const result = await fetch(`${API_BASE_URL}/api/mybooking/${userid}`, {
             method: "get"
         })
         if (result) {

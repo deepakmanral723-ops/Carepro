@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import { Context } from "./context"
+import { API_BASE_URL } from "../config"
 
 export const Booking = () => {
     const { userid } = useContext(Context)
@@ -20,7 +21,7 @@ export const Booking = () => {
 
 
     const Store = async () => {
-        const result = await fetch(`http://localhost:9000/api/getservicesbyid/${id}`, {
+        const result = await fetch(`${API_BASE_URL}/api/getservicesbyid/${id}`, {
             method: "get"
         })
         if (result) {
@@ -54,7 +55,7 @@ export const Booking = () => {
         data.append("price", service.Price)
 
 
-        const result = await fetch(`http://localhost:9000/api/booking`, {
+        const result = await fetch(`${API_BASE_URL}/api/booking`, {
 
             method: "post",
             body: data

@@ -3,6 +3,7 @@ import { useEffect } from "react"
 import { useState } from "react"
 import { Context } from "./context"
 import { useNavigate } from "react-router-dom"
+import { API_BASE_URL } from "../config"
 
 export const Dashboard = () => {
 
@@ -13,7 +14,7 @@ export const Dashboard = () => {
 
 
     const show = async () => {
-        const result = await fetch("http://localhost:9000/api/getbooking", {
+        const result = await fetch(`${API_BASE_URL}/api/getbooking`, {
             method: "get"
         })
         if (result) {
@@ -33,7 +34,7 @@ export const Dashboard = () => {
     }, [])
 
     const update = async (id) => {
-        const result = await fetch(`http://localhost:9000/api/bookingupdate/${id}`, {
+        const result = await fetch(`${API_BASE_URL}/api/bookingupdate/${id}`, {
             method: "put",
             body: JSON.stringify({ status: "Approve" }),
             headers: { "Content-type": "application/json" }

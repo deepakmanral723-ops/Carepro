@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
+import { API_BASE_URL } from "../config"
 
 export const Register = () => {
 
@@ -22,7 +23,7 @@ export const Register = () => {
         data.append("password", password)
        
 
-        const result = await fetch(`http://localhost:9000/api/register`, {
+        const result = await fetch(`${API_BASE_URL}/api/register`, {
             method: "post",
             body: data
         })

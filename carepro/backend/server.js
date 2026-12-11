@@ -19,7 +19,21 @@ if (process.env.DNS_SERVERS) {
 }
 
 const app = express()
-app.use(cors())
+const allowedOrigins = [
+    "https://carepro-two.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]
+
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true)
+            return
+        }
+        callback(new Error("Origin not allowed by CORS"))
+    }
+}))
 app.use(express.json())
 
 var pic;
@@ -236,8 +250,9 @@ const startServer = async () => {
     try {
         await mongoose.connect(process.env.MONGODB_URI)
         console.log("database connect")
-        app.listen(9000, () => {
-            console.log("server running")
+        const port = process.env.PORT || 9000
+        app.listen(port, () => {
+            console.log(`server running on port ${port}`)
         })
     } catch (error) {
         console.error("MongoDB connection failed:", error.message)

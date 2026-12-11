@@ -1,6 +1,7 @@
 import { useContext, useState } from "react"
 import { Context } from "./context"
 import { useNavigate } from "react-router-dom"
+import { API_BASE_URL } from "../config"
 
 export const Servics = () => {
 
@@ -20,7 +21,7 @@ export const Servics = () => {
         data.append("pic", simg)
         data.append("userid", userid)
 
-        const result = await fetch(`http://localhost:9000/api/addservice`, {
+        const result = await fetch(`${API_BASE_URL}/api/addservice`, {
             method: "post",
             body: data
         })
