@@ -9,6 +9,17 @@ export const Booking = () => {
     const [service, setservice] = useState({})
     const navigate = useNavigate()
 
+    useEffect(() => {
+        if (!userid) {
+            alert("Please login first!")
+            navigate("/login")
+        }
+    }, [userid, navigate])
+
+    if (!userid) {
+        return null
+    }
+
 
 
     const [name, setname] = useState("")
