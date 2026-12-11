@@ -52,7 +52,8 @@ export const Servics = () => {
     return (
         <>
             <link rel="stylesheet" href="/assets/css/style.css" />
-            <main className="service-page">
+            {
+                utype==="Admin"?<main className="service-page">
                 <section className="service-card" aria-labelledby="service-title">
                     <div className="service-card-heading">
                         <span className="service-icon" aria-hidden="true">
@@ -130,7 +131,8 @@ export const Servics = () => {
                         </p>
                     </form>
                 </section>
-            </main>
+            </main>:navigate("/")
+            }
         </>
     )
 }

@@ -130,7 +130,7 @@ export const Dashboard = () => {
                         <footer className="admin-footer"><span>© 2026 FixPro Home Services. All rights reserved.</span><span><a href="#help">Privacy</a><a href="#help">Terms</a><a href="#help">Help</a></span></footer>
                     </div>
                 </main>
-            </div> : navigate("/home")}
+            </div> : navigate("/")}
         </>
     )
 }
