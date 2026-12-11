@@ -50,7 +50,12 @@ export const Login = () => {
                 Welcome()
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    icon: "error",
+                    title: "Unable to log in",
+                    text: res.msg,
+                    confirmButtonColor: "#0f766e"
+                })
             }
         }
     }

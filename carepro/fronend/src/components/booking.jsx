@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import { Context } from "./context"
+import Swal from "sweetalert2"
 import { API_BASE_URL } from "../config"
 
 export const Booking = () => {
@@ -11,7 +12,12 @@ export const Booking = () => {
 
     useEffect(() => {
         if (!userid) {
-            alert("Please login first!")
+            Swal.fire({
+                icon: "warning",
+                title: "Please log in",
+                text: "You need to log in before booking a service.",
+                confirmButtonColor: "#0f766e"
+            })
             navigate("/login")
         }
     }, [userid, navigate])
@@ -41,7 +47,12 @@ export const Booking = () => {
                 setservice(res.data)
             }
             else {
-                alert(res.data)
+                Swal.fire({
+                    icon: "error",
+                    title: "Service unavailable",
+                    text: res.data,
+                    confirmButtonColor: "#0f766e"
+                })
             }
         }
 
@@ -74,11 +85,21 @@ export const Booking = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-                alert(res.msg)
+                Swal.fire({
+                    icon: "success",
+                    title: "Booking confirmed",
+                    text: res.msg,
+                    confirmButtonColor: "#0f766e"
+                })
                 navigate("/mybooking")
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    icon: "error",
+                    title: "Booking failed",
+                    text: res.msg,
+                    confirmButtonColor: "#0f766e"
+                })
             }
         }
 

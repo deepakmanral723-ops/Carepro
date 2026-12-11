@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react"
 import { Context } from "./context"
+import Swal from "sweetalert2"
 import { API_BASE_URL } from "../config"
 
 export const Mybooking = () => {
@@ -18,7 +19,12 @@ export const Mybooking = () => {
                
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    icon: "error",
+                    title: "Unable to load bookings",
+                    text: res.msg,
+                    confirmButtonColor: "#0f766e"
+                })
             }
         }
     }

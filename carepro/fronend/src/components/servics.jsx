@@ -1,6 +1,7 @@
 import { useContext, useState } from "react"
 import { Context } from "./context"
 import { useNavigate } from "react-router-dom"
+import Swal from "sweetalert2"
 import { API_BASE_URL } from "../config"
 
 export const Servics = () => {
@@ -28,11 +29,22 @@ export const Servics = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
+                Swal.fire({
+                    icon: "success",
+                    title: "Service added",
+                    text: "The new service has been added successfully.",
+                    confirmButtonColor: "#0f766e"
+                })
                 navigate("/")
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    icon: "error",
+                    title: "Unable to add service",
+                    text: res.msg,
+                    confirmButtonColor: "#0f766e"
+                })
             }
         }
     }

@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
+import Swal from "sweetalert2"
 import { API_BASE_URL } from "../config"
 
 export const Hero = () => {
@@ -20,7 +21,12 @@ export const Hero = () => {
                 setdata(res.data)
             }
             else {
-                alert(res.data)
+                Swal.fire({
+                    icon: "error",
+                    title: "Unable to load services",
+                    text: res.data,
+                    confirmButtonColor: "#0f766e"
+                })
             }
         }
     }

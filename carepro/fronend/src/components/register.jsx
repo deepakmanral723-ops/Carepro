@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
+import Swal from "sweetalert2"
 import { API_BASE_URL } from "../config"
 
 export const Register = () => {
@@ -30,12 +31,22 @@ export const Register = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-             
+                Swal.fire({
+                    icon: "success",
+                    title: "Account created",
+                    text: "Your CarePlus account has been created successfully.",
+                    confirmButtonColor: "#0f766e"
+                })
                 navigate("/login")
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    icon: "error",
+                    title: "Registration failed",
+                    text: res.msg,
+                    confirmButtonColor: "#0f766e"
+                })
             }
         }
 

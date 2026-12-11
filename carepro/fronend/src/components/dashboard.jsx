@@ -3,6 +3,7 @@ import { useEffect } from "react"
 import { useState } from "react"
 import { Context } from "./context"
 import { useNavigate } from "react-router-dom"
+import Swal from "sweetalert2"
 import { API_BASE_URL } from "../config"
 
 export const Dashboard = () => {
@@ -24,7 +25,12 @@ export const Dashboard = () => {
                 // alert(res.msg)
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    icon: "error",
+                    title: "Unable to load bookings",
+                    text: res.msg,
+                    confirmButtonColor: "#0f766e"
+                })
             }
         }
 
@@ -42,12 +48,22 @@ export const Dashboard = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-                alert(res.msg)
+                Swal.fire({
+                    icon: "success",
+                    title: "Order accepted",
+                    text: res.msg,
+                    confirmButtonColor: "#0f766e"
+                })
 
 
             }
             else {
-                alert("update error")
+                Swal.fire({
+                    icon: "error",
+                    title: "Update failed",
+                    text: "Unable to update this booking.",
+                    confirmButtonColor: "#0f766e"
+                })
             }
         }
 
