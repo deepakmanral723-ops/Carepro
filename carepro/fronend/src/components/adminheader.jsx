@@ -12,7 +12,7 @@ export const Admin = () => {
         <header className="carepro-navbar" aria-label="Admin header">
             <link rel="stylesheet" href="/assets/css/style.css" />
             <div className="carepro-navbar-inner">
-                <a className="landing-brand" href="/home" aria-label="FixPro admin dashboard">
+                <a className="landing-brand" href="/" aria-label="FixPro admin dashboard">
                     <span className="landing-brand-icon" aria-hidden="true">
                         <svg viewBox="0 0 28 28" fill="none">
                             <path d="M14 4v20M4 14h20" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
