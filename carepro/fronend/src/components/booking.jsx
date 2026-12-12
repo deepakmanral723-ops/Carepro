@@ -65,6 +65,23 @@ export const Booking = () => {
 
 
     const bookingdata = async () => {
+        if (
+            name.trim() === "" ||
+            phone.trim() === "" ||
+            address.trim() === "" ||
+            date === "" ||
+            time === "" ||
+            description.trim() === ""
+        ) {
+            Swal.fire({
+                icon: "warning",
+                title: "Please fill every field",
+                text: "Name, phone, address, date, time, and description are required.",
+                confirmButtonColor: "#0f766e"
+            })
+            return
+        }
+
         const data = new FormData()
         data.append("userid", userid)
         data.append("serviceid", service.Name)
@@ -166,8 +183,8 @@ export const Booking = () => {
                                     </label>
                                 </div>
                                 <label className="booking-field">
-                                    <span>Describe the work <small>Optional</small></span>
-                                    <textarea onChange={(e) => setdescription(e.target.value)} name="Description" rows="3" placeholder="Tell us a little more about what you need." />
+                                    <span>Describe the work</span>
+                                    <textarea onChange={(e) => setdescription(e.target.value)} name="Description" rows="3" placeholder="Tell us a little more about what you need." required />
                                 </label>
                             </section>
 

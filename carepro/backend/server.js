@@ -68,7 +68,7 @@ const Register = mongoose.Schema(
         Email: String,
         Phone: Number,
         Password: String,
-       
+
         Usertype: String
     }
 )
@@ -88,7 +88,7 @@ app.post("/api/register", upload.none(), async (req, res) => {
             Email: req.body.email,
             Phone: req.body.phone,
             Password: hash,
-           
+
             Usertype: "User"
         })
         if (result) {
@@ -109,10 +109,10 @@ app.post("/api/register", upload.none(), async (req, res) => {
 app.post("/api/login", upload.none(), async (req, res) => {
 
     const result = await Registermodel.findOne({ Email: req.body.email })
-    const cpass = bcrypt.compareSync(req.body.password, result.Password)
+
 
     if (result) {
-
+        const cpass = bcrypt.compareSync(req.body.password, result.Password)
         if (cpass === true) {
             let token = jwt.sign({
                 id: result._id, email: result.Email, utype: result.Usertype
