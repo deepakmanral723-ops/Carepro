@@ -70,7 +70,7 @@ export const Servics = () => {
                         className="service-form"
                         onSubmit={(event) => {
                             event.preventDefault()
-
+                            Store()
                         }}
                     >
                         <label className="service-field" htmlFor="service-name">
@@ -125,7 +125,7 @@ export const Servics = () => {
                             <small>Choose an image file to represent this service.</small>
                         </label>
 
-                        <button className="service-submit" type="submit" onClick={Store}>Submit service</button>
+                        <button className="service-submit" type="submit">Submit service</button>
                         <p className="service-status" role="status" aria-live="polite">
 
                         </p>

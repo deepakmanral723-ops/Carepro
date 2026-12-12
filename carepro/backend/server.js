@@ -2,15 +2,15 @@ const mongoose = require("mongoose")
 const cors = require("cors")
 const express = require("express")
 const multer = require("multer")
+const cloudinary = require("cloudinary").v2
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
-const fs = require("node:fs")
 const dns = require("node:dns")
 const path = require("node:path")
 const key = "HfbGgG"
 
 const envPath = path.join(__dirname, ".env")
-if (fs.existsSync(envPath)) {
+if (process.env.NODE_ENV !== "production" && require("node:fs").existsSync(envPath)) {
     process.loadEnvFile(envPath)
 }
 
@@ -19,6 +19,11 @@ if (process.env.DNS_SERVERS) {
 }
 
 const app = express()
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+})
 const allowedOrigins = [
     "https://carepro-two.vercel.app",
     "http://localhost:5173",
@@ -36,15 +41,22 @@ app.use(cors({
 }))
 app.use(express.json())
 
-const uploadDirectory = path.join(__dirname, "..", "fronend", "public", "uploads")
-fs.mkdirSync(uploadDirectory, { recursive: true })
-app.use("/uploads", express.static(uploadDirectory))
-
-const picture = multer.diskStorage({
-    destination: (req, file, cb) => { cb(null, uploadDirectory) },
-    filename: (req, file, cb) => { cb(null, Date.now() + "-" + file.originalname) }
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 5 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        if (file.mimetype?.startsWith("image/")) cb(null, true)
+        else cb(new Error("Please upload an image file."))
+    }
 })
-const upload = multer({ storage: picture })
+
+const uploadImageToCloudinary = (buffer) => new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+        { folder: "carepro/services", resource_type: "image" },
+        (error, result) => error ? reject(error) : resolve(result)
+    )
+    stream.end(buffer)
+})
 
 
 
@@ -126,21 +138,24 @@ const Service = mongoose.Schema({
 })
 const Servicemodel = mongoose.model("Services", Service, "Services")
 app.post("/api/addservice", upload.single("pic"), async (req, res) => {
-    const result = await Servicemodel({
-        Name: req.body.name,
-        Detail: req.body.detail,
-        Price: req.body.price,
-        Simg: req.file.filename,
-        Userid: req.body.userid
-    })
-    if (result) {
-        const response = await result.save()
-        if (response) {
-            res.send({ statuscode: 1, msg: "services upload" })
-        }
-        else {
-            res.send({ statuscode: 0, msg: "error in servicesmodels" })
-        }
+    if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+        return res.status(503).send({ statuscode: 0, msg: "Cloudinary is not configured on the server." })
+    }
+    if (!req.file) return res.status(400).send({ statuscode: 0, msg: "A service image is required." })
+
+    try {
+        const image = await uploadImageToCloudinary(req.file.buffer)
+        const service = await Servicemodel.create({
+            Name: req.body.name,
+            Detail: req.body.detail,
+            Price: req.body.price,
+            Simg: image.secure_url,
+            Userid: req.body.userid
+        })
+        res.send({ statuscode: 1, msg: "services upload", data: service })
+    } catch (error) {
+        console.error("Service image upload failed:", error.message)
+        res.status(500).send({ statuscode: 0, msg: "Unable to upload service image." })
     }
 })
 app.get("/api/getservices", async (req, res) => {

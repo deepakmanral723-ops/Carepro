@@ -118,7 +118,7 @@ export const Hero = () => {
                                 <article className="landing-service-card" key={a._id}>
                                     <img
                                         className="landing-service-image"
-                                        src={`${API_BASE_URL}/uploads/${encodeURIComponent(a.Simg)}`}
+                                        src={a.Simg?.startsWith("https://") ? a.Simg : `${API_BASE_URL}/uploads/${encodeURIComponent(a.Simg)}`}
                                         alt={`${a.Name} service`}
                                     />
                                     <div className="landing-service-top">
