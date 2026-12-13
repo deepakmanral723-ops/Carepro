@@ -198,29 +198,42 @@ const Bookingmodel = mongoose.model(
     "Bookings"
 )
 app.post("/api/booking", upload.none(), async (req, res) => {
-    const result = await Bookingmodel({
-        Userid: req.body.userid,
+
+    const exist = await Bookingmodel.findOne({
         Serviceid: req.body.serviceid,
-        Name: req.body.name,
-        Phone: req.body.phone,
-        Address: req.body.address,
-        Date: req.body.date,
-        Time: req.body.time,
-        Description: req.body.description,
-        Price: req.body.price,
-        Status: "Pending"
+        Userid: req.body.userid
     })
-    if (result) {
-        const response = await result.save()
-        if (response) {
-            res.send({ statuscode: 1, msg: "form submitted" })
-        }
-        else {
-            res.send({
-                statuscode: 0, msg: "error in booking"
-            })
+    if (exist) {
+        res.send({ statuscode: 2, msg: "service alerday added" })
+    }
+    else {
+        const result = await Bookingmodel({
+            Userid: req.body.userid,
+            Serviceid: req.body.serviceid,
+            Name: req.body.name,
+            Phone: req.body.phone,
+            Address: req.body.address,
+            Date: req.body.date,
+            Time: req.body.time,
+            Description: req.body.description,
+            Price: req.body.price,
+            Status: "Pending"
+        })
+        if (result) {
+            const response = await result.save()
+            if (response) {
+                res.send({ statuscode: 1, msg: "form submitted" })
+            }
+            else {
+                res.send({
+                    statuscode: 0, msg: "error in booking"
+                })
+            }
         }
     }
+
+
+
 })
 app.get("/api/getbooking", upload.none(), async (req, res) => {
     const result = await Bookingmodel.find()
