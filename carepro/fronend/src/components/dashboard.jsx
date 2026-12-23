@@ -68,6 +68,21 @@ export const Dashboard = () => {
         }
 
     }
+    const Rejectid = async (id) => {
+        const result = await fetch(`${API_BASE_URL}/api/deletebooking/${id}`, {
+            method: "delete"
+        })
+        if (result) {
+            const res = await result.json()
+            if (res.statuscode === 1) {
+                show()
+                alert(res.msg)
+            }
+            else {
+                alert(res.msg)
+            }
+        }
+    }
 
     return (
         <>
@@ -116,7 +131,7 @@ export const Dashboard = () => {
                                                 <div className="admin-order-meta"><span>Request #FP-2048</span><span>{a.Date} – {a.Time}</span><span>Submitted 12 min ago</span></div>
                                             </div>
                                             <div className="admin-order-actions">
-                                                <button className="admin-reject-button" type="button">Reject</button>
+                                                <button className="admin-reject-button" type="button" onClick={() => Rejectid(a._id)}>Reject</button>
                                                 <button className="admin-accept-button" type="button" onClick={() => update(a._id)}>Accept order</button>
                                             </div>
                                         </article>

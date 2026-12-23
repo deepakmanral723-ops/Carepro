@@ -271,6 +271,16 @@ app.get("/api/mybooking/:id", upload.none(), async (req, res) => {
     }
 })
 
+app.delete("/api/deletebooking/:id", upload.none(), async (req, res) => {
+    const result = await Bookingmodel.deleteOne({ _id: req.params.id })
+    if (result.deletedCount > 0) {
+        res.send({ statuscode: 1, msg: "booking delete" })
+    }
+    else {
+        res.send({ statuscode: 0, msg: "error in delete booking" })
+    }
+})
+
 const startServer = async () => {
     if (!process.env.MONGODB_URI) {
         console.error("MONGODB_URI is not set. Configure it before starting the backend.")
