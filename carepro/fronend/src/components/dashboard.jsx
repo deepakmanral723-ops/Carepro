@@ -69,18 +69,38 @@ export const Dashboard = () => {
 
     }
     const Rejectid = async (id) => {
-        const result = await fetch(`${API_BASE_URL}/api/deletebooking/${id}`, {
-            method: "delete"
+        const confirmation = await Swal.fire({
+            icon: "warning",
+            title: "Reject this booking?",
+            text: "This booking will be deleted.",
+            showCancelButton: true,
+            confirmButtonText: "Yes, reject it",
+            cancelButtonText: "Cancel",
+            confirmButtonColor: "#0f766e"
         })
-        if (result) {
-            const res = await result.json()
-            if (res.statuscode === 1) {
-                show()
-                alert(res.msg)
-            }
-            else {
-                alert(res.msg)
-            }
+
+        if (!confirmation.isConfirmed) return
+
+        const result = await fetch(`${API_BASE_URL}/api/deletebooking/${id}`, {
+            method: "DELETE"
+        })
+        const res = await result.json()
+
+        if (result.ok && res.statuscode === 1) {
+            await show()
+            Swal.fire({
+                icon: "success",
+                title: "Booking rejected",
+                text: res.msg,
+                confirmButtonColor: "#0f766e"
+            })
+        } else {
+            Swal.fire({
+                icon: "error",
+                title: "Rejection failed",
+                text: res.msg || "Unable to reject this booking.",
+                confirmButtonColor: "#0f766e"
+            })
         }
     }
 
